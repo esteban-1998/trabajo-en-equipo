@@ -1,6 +1,6 @@
 import java.util.Scanner;
-public class metodos 
-{
+public class metodos {
+
     public datos[] LlenarRegistros(datos[] r)
     {
         Scanner sc = new Scanner(System.in);
@@ -15,11 +15,11 @@ public class metodos
            o.setCilindraje(sc.nextInt());
 
            if(o.getCilindraje() > 900 && o.getCilindraje() < 1700)
-              o.setPagoAn(150.00);
+              o.setPagoAnterior(150.00);
             else if(o.getCilindraje() >= 1700 && o.getCilindraje() < 2000)
-                o.setPagoAn(200.000);
+                o.setPagoAnterior(200.000);
             else
-                o.setPagoAn(250.000);
+                o.setPagoAnterior(250.000);
 
             o.setNumCelda(i + 1);
             r[i] = o;
@@ -31,7 +31,7 @@ public class metodos
     {
         for (int i = 0; i < r.length; i++) 
         {
-           r[i].setPagoAc((r[i].getPagoAn() * 0.23) + r[i].getPagoAn()); 
+           r[i].setPagoActual((r[i].getPagoAnterior() * 0.23) + r[i].getPagoAnterior()); 
         }
           return r;
     }
@@ -43,8 +43,8 @@ public class metodos
             System.out.println("Marca: " + r[i].getMarca());
             System.out.println("Tipo Vehiculo: " + r[i].getTipo());
             System.out.println("Cilindraje: " + r[i].getCilindraje());
-            System.out.println("Pago Anterior : " + r[i].getPagoAn());
-            System.out.println("Pago Actual : " + r[i].getPagoAc());
+            System.out.println("Pago Anterior : " + r[i].getPagoAnterior());
+            System.out.println("Pago Actual : " + r[i].getPagoActual());
             System.out.println("Numero de Celda: " + r[i].getNumCelda());
             System.out.println("-------------------------------------");
         }
